@@ -19,12 +19,8 @@ import jakarta.servlet.http.HttpServletRequest;
 public class GlobalExceptionHandler {
 
     private static final Logger logger = LoggerFactory.getLogger(GlobalExceptionHandler.class);
-    private final String noResourceFoundMessage = "No resource found for the given request.";
-    private final String genericErrorMessage = "An unexpected error occurred while processing the request.";
-
-    public GlobalExceptionHandler() {
-        logger.info("GlobalExceptionHandler initialized");
-    }
+    private static final String NO_RESOURCE_FOUND_MESSAGE = "No resource found for the given request.";
+    private static final String GENERIC_ERROR_MESSAGE = "An unexpected error occurred while processing the request.";
 
     @ExceptionHandler(ResponseStatusException.class)
     public ResponseEntity<ApiErrorResponse> handleResponseStatusException(ResponseStatusException ex, HttpServletRequest request) {
@@ -49,7 +45,7 @@ public class GlobalExceptionHandler {
                 Instant.now(),
                 status.value(),
                 status.getReasonPhrase(),
-                ex.getMessage() != null ? ex.getMessage() : noResourceFoundMessage,
+                NO_RESOURCE_FOUND_MESSAGE,
                 request.getRequestURI()
         );
 
@@ -64,7 +60,7 @@ public class GlobalExceptionHandler {
                 Instant.now(),
                 HttpStatus.INTERNAL_SERVER_ERROR.value(),
                 HttpStatus.INTERNAL_SERVER_ERROR.getReasonPhrase(),
-                genericErrorMessage,
+                GENERIC_ERROR_MESSAGE,
                 request.getRequestURI()
         );
 
